@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Surprise</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  background: linear-gradient(135deg, #ffd1dc, #ffe4ec, #fff0f5);
+  background-size: 400% 400%;
+  animation: dreamyBg 12s ease infinite;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+@keyframes dreamyBg {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+h1{
+  color:#4a0a2e;
+  font-size:2.5rem;
+  text-align:center;
+  margin-bottom:20px;
+  text-shadow:0 0 8px rgba(255,77,166,0.4);
+}
+
+#continueBtn{
+  padding:15px 35px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(45deg,#ff4da6,#ffd1dc);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,77,166,0.6);
+  transition:0.3s;
+}
+
+#continueBtn:hover{
+  transform:scale(1.08);
+}
+
+#stage{
+  display:none;
+  position:relative;
+  width:100%;
+  height:100vh;
+}
+
+.curtain{
+  position:absolute;
+  top:0;
+  width:50%;
+  height:100%;
+  z-index:10;
+  transition:2s ease-in-out;
+  background: linear-gradient(to bottom, #b30000, #ff1a1a, #8b0000);
+  box-shadow: inset -10px 0 20px rgba(255,255,255,0.2);
+}
+
+.curtain::after{
+  content:'';
+  position:absolute;
+  top:0;
+  right:0;
+  width:8px;
+  height:100%;
+  background:rgba(255,255,255,0.3);
+}
+
+.left{left:0;}
+.right{right:0;}
+
+.open-left{transform:translateX(-100%);}
+.open-right{transform:translateX(100%);}
+
+#videoContainer{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.9);
+  width:80%;
+  max-width:700px;
+  display:none;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding:15px;
+  border-radius:25px;
+  box-shadow:0 0 30px rgba(255,255,255,0.3);
+  opacity:0;
+  transition:opacity 1.5s ease, transform 1.5s ease;
+}
+
+video{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+#minion{
+  position:absolute;
+  bottom:-300px;
+  left:50%;
+  transform:translateX(-50%);
+  width:220px;
+  transition:bottom 2s cubic-bezier(.68,-0.55,.27,1.55);
+  z-index:5;
+}
+
+.showMinion{
+  bottom:50px;
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <h1>Last Najud Ni Unta Ma Aprreciatee</h1>
+  <button id="continueBtn">Pisliitaaa</button>
+</div>
+
+<div id="stage">
+  <div class="curtain left" id="leftCurtain"></div>
+  <div class="curtain right" id="rightCurtain"></div>
+
+  <!-- Minion GIF/Image -->
+  <img id="minion" src="minion.gif" alt="Minion bringing cake">
+
+  <!-- Surprise video -->
+  <div id="videoContainer">
+    <video controls autoplay>
+      <source src="gabby.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<script>
+document.getElementById('continueBtn').addEventListener('click', function(){
+    document.getElementById('intro').style.display='none';
+    document.getElementById('stage').style.display='block';
+
+    setTimeout(()=>{
+        document.getElementById('leftCurtain').classList.add('open-left');
+        document.getElementById('rightCurtain').classList.add('open-right');
+    },500);
+
+    setTimeout(()=>{
+        document.getElementById('minion').classList.add('showMinion');
+    },2500);
+
+    setTimeout(()=>{
+        let video = document.getElementById('videoContainer');
+        video.style.display='block';
+        setTimeout(()=>{
+          video.style.opacity='1';
+          video.style.transform='translate(-50%, -50%) scale(1)';
+        },100);
+    },5000);
+});
+</script>
+
+</body>
+</html>
